@@ -13,7 +13,7 @@ A GitHub-ready monorepo for a production-style AI diligence workstation.
 
 ## Stack
 - Frontend: Next.js 14 + TypeScript + Framer Motion
-- Backend: FastAPI + Python 3.12
+- Backend: FastAPI + Python 3.14
 - Jobs: Redis + RQ
 - LLM: OpenAI Python SDK
 - Retrieval: Yahoo Finance + Google News RSS + Wikipedia summary fallback
@@ -28,7 +28,7 @@ ai-investment-memo-copilot/
 ## Local run in VS Code
 
 ### 0) Recommended Python version
-Use **Python 3.12** for the backend virtual environment.
+Use **Python 3.14** for the backend virtual environment.
 
 ### 1) Start Redis
 You need Redis running locally. The simplest path is Docker Desktop:
