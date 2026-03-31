@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; font-family: Inter, Arial, Helvetica, sans-serif; }
+body {
+  color: #111827;
+  background:
+    radial-gradient(circle at top left, rgba(216, 220, 230, 0.55), transparent 28%),
+    radial-gradient(circle at top right, rgba(235, 236, 240, 0.9), transparent 32%),
+    linear-gradient(180deg, #ffffff 0%, #f4f6f8 55%, #edf1f5 100%);
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }

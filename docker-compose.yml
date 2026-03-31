@@ -1,0 +1,43 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - REDIS_URL=redis://redis:6379/0
+      - USE_MOCK_LLM=true
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5-mini}
+    depends_on:
+      - redis
+
+  worker:
+    build: ./backend
+    command: python -m app.worker
+    environment:
+      - APP_ENV=development
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - REDIS_URL=redis://redis:6379/0
+      - USE_MOCK_LLM=true
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-5-mini}
+    depends_on:
+      - redis
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+      - NEXT_PUBLIC_POLL_INTERVAL_MS=1500
+    depends_on:
+      - backend
